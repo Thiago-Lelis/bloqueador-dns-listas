@@ -1,0 +1,21 @@
+{
+  "data": 1796610342,
+  "fontes": [
+    {
+      "nome": "StevenBlack (anuncios + malware)",
+      "dominios": 80608,
+      "origem": "baixada"
+    },
+    {
+      "nome": "HaGeZi Pro",
+      "dominios": 227268,
+      "origem": "baixada"
+    }
+  ],
+  "unicos": 295729,
+  "gravados": 243333,
+  "bytes": 1216697,
+  "crc": 2632496539,
+  "capacidade": 498067,
+  "segundos": 1.2
+}
