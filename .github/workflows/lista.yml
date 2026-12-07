@@ -1,0 +1,45 @@
+name: Gerar lista de bloqueio
+
+on:
+  schedule:
+    - cron: "0 6 * * 0"        # domingo 03:00 (horario de Brasilia)
+  workflow_dispatch:            # botao "Run workflow" para rodar na hora
+  push:
+    branches: [main]
+    paths: [fontes.json, gerar.py, nucleo.py]
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Gerar a lista
+        run: python gerar.py saida
+
+      - name: Publicar no ramo "listas" (so a versao mais nova, sem historico)
+        run: |
+          cd saida
+          git init -q -b listas
+          git add lista.bin lista.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -qm "Lista de $(date -u +%Y-%m-%d)"
+          git push -qf "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" listas
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # O GitHub desliga agendamentos de repositorios parados ha 60 dias;
+      # isto religa a cada execucao para nunca parar.
+      - name: Manter o agendamento ligado
+        run: gh workflow enable lista.yml --repo "$GITHUB_REPOSITORY" || true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

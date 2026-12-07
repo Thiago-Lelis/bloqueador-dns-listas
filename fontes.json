@@ -1,0 +1,6 @@
+[
+  {"nome": "StevenBlack (anuncios + malware)", "ativa": true,
+   "url": "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts"},
+  {"nome": "HaGeZi Pro", "ativa": true,
+   "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/pro-onlydomains.txt"}
+]
